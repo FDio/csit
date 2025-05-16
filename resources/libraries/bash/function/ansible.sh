@@ -98,11 +98,15 @@ function ansible_playbook () {
     pushd "${CSIT_DIR}"/fdio.infra.ansible || die "Pushd failed!"
     export ANSIBLE_HOST_KEY_CHECKING=False
     export ANSIBLE_PIPELINING=true
+<<<<<<< PATCH SET (e5e3c4 test)
+    export ANSIBLE_BECOME_EXE=sudo.ws
+=======
     case "${TEST_CODE}" in
         *"2n-zn2")
             export ANSIBLE_BECOME_EXE=sudo.ws
             ;;
     esac
+>>>>>>> BASE      (8e57be feat(perpatch): Do not fall back to generic)
     ansible-playbook \
         --vault-password-file=vault_pass \
         --extra-vars '@vault.yml' \
