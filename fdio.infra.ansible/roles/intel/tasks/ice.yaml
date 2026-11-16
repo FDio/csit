@@ -3,7 +3,7 @@
 
 - name: get ice network adapter driver
   ansible.builtin.uri:
-    url: "{{ intel_sourceforge_download_url }}/{{ intel_ice_url[ice] }}"
+    url: "{{ intel_github_download_url }}/{{ intel_ice_url[ice] }}"
     follow_redirects: "all"
     force: true
     dest: "{{ intel_extract_dir }}/ice-{{ ice }}.tar.gz"
@@ -17,7 +17,7 @@
     remote_src: true
     src: "{{ intel_extract_dir }}/ice-{{ ice }}.tar.gz"
     dest: "{{ intel_extract_dir }}/"
-    creates: "{{ intel_extract_dir }}/ice-{{ ice }}"
+    creates: "{{ intel_extract_dir }}/ethernet-linux-ice-{{ ice }}"
   register: intel_driver_extracted
   tags:
     - intel-inst
@@ -25,7 +25,7 @@
 - name: install ice network adapter driver
   ansible.builtin.command: "{{ item }}"
   args:
-    chdir: "{{ intel_extract_dir }}/ice-{{ ice }}/src"
+    chdir: "{{ intel_extract_dir }}/ethernet-linux-ice-{{ ice }}/src"
   become: true
   with_items:
     - "make install"
