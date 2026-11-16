@@ -12,11 +12,5 @@
       tags:
         - always
   roles:
-    - role: common
-      tags: common
-    - role: docker
-      tags: docker
-    - role: vpp
-      tags: vpp
     - role: vagrant
       tags: vagrant

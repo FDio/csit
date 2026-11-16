@@ -3,7 +3,7 @@
 
 - name: Get i40e Network Adapter Driver
   ansible.builtin.uri:
-    url: "{{ intel_sourceforge_download_url }}/{{ intel_i40e_url[i40e] }}"
+    url: "{{ intel_github_download_repo }}/{{ intel_i40e_url[i40e] }}"
     follow_redirects: "all"
     force: true
     dest: "{{ intel_extract_dir }}/i40e-{{ i40e }}.tar.gz"
@@ -17,21 +17,18 @@
     remote_src: true
     src: "{{ intel_extract_dir }}/i40e-{{ i40e }}.tar.gz"
     dest: "{{ intel_extract_dir }}/"
-    creates: "{{ intel_extract_dir }}/i40e-{{ i40e }}"
-  register: intel_driver_extracted
+    creates: "{{ intel_extract_dir }}/ethernet-linux-i40e-{{ i40e }}"
   tags:
     - intel-inst
 
 - name: Install i40e Network Adapter Driver
   ansible.builtin.command: "{{ item }}"
   args:
-    chdir: "{{ intel_extract_dir }}/i40e-{{ i40e }}/src"
+    chdir: "{{ intel_extract_dir }}/ethernet-linux-i40e-{{ i40e }}/src"
   become: true
   with_items:
     - "make install"
     #- "modprobe -r i40e"
     - "modprobe i40e"
-  when:
-    - intel_driver_extracted
   tags:
     - intel-inst
