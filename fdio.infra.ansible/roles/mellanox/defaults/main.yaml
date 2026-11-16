@@ -18,10 +18,12 @@ packages_by_arch:
   x86_64:
     - []
 
-mellanox_download_url: "http://content.mellanox.com/ofed"
-mellanox_extract_dir: "/opt"
+ofed_repo: "http://linux.mellanox.com/public/repo/doca/latest/{{ ansible_facts['distribution']|lower }}{{ ansible_facts['distribution_version'] }}/{{ ansible_facts['architecture'] }}"
+ofed_packages:
+  - name: "doca_ofed"
+    state: "present"
 
 mellanox_compatibility_matrix:
   dpdk24.07:
     # https://doc.dpdk.org/guides/rel_notes/release_24_07.html
-    ofed: "24.04-0.7.0.0"
+    ofed: "3.6.0"

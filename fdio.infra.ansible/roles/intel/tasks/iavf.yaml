@@ -3,7 +3,7 @@
 
 - name: Get iavf Network Adapter Driver
   ansible.builtin.uri:
-    url: "{{ intel_sourceforge_download_url }}/{{ intel_iavf_url[iavf] }}"
+    url: "{{ intel_github_download_repo }}/{{ intel_iavf_url[iavf] }}"
     follow_redirects: "all"
     force: true
     dest: "{{ intel_extract_dir }}/iavf-{{ iavf }}.tar.gz"
@@ -17,21 +17,18 @@
     remote_src: true
     src: "{{ intel_extract_dir }}/iavf-{{ iavf }}.tar.gz"
     dest: "{{ intel_extract_dir }}/"
-    creates: "{{ intel_extract_dir }}/iavf-{{ iavf }}"
-  register: intel_driver_extracted
+    creates: "{{ intel_extract_dir }}/ethernet-linux-iavf-{{ iavf }}"
   tags:
     - intel-inst
 
 - name: Install iavf Network Adapter Driver
   ansible.builtin.command: "{{ item }}"
   args:
-    chdir: "{{ intel_extract_dir }}/iavf-{{ iavf }}/src"
+    chdir: "{{ intel_extract_dir }}/ethernet-linux-iavf-{{ iavf }}/src"
   become: true
   with_items:
     - "make install"
     - "modprobe -r iavf"
     - "modprobe iavf"
-  when:
-    - intel_driver_extracted is not skipped
   tags:
     - intel-inst

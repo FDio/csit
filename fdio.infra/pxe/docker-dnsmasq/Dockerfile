@@ -7,15 +7,11 @@ RUN apt update \
  && apt install -y wget genisoimage syslinux-common \
  && mkdir -p /var/lib/tftpboot/grub \
  && mkdir -p /var/lib/tftpboot/grub/fonts \
- && mkdir -p /var/lib/tftpboot/casper/ubuntu-noble-amd64/ \
- && mkdir -p /var/lib/tftpboot/casper/ubuntu-noble-arm64/ \
  && mkdir -p /var/lib/tftpboot/casper/ubuntu-resolute-amd64/ \
  && mkdir -p /var/lib/tftpboot/casper/ubuntu-resolute-arm64/
 
-ENV ISO_NOBLE_AMD64=https://releases.ubuntu.com/releases/noble/ubuntu-24.04.4-live-server-amd64.iso
-ENV ISO_NOBLE_ARM64=https://cdimage.ubuntu.com/releases/noble/release/ubuntu-24.04.4-live-server-arm64.iso
-ENV ISO_RESOLUTE_AMD64=https://releases.ubuntu.com/releases/resolute/ubuntu-26.04-live-server-amd64.iso
-ENV ISO_RESOLUTE_ARM64=https://cdimage.ubuntu.com/releases/resolute/release/ubuntu-26.04-live-server-arm64.iso
+ENV ISO_RESOLUTE_AMD64=https://releases.ubuntu.com/releases/resolute/ubuntu-26.04.1-live-server-amd64.iso
+ENV ISO_RESOLUTE_ARM64=https://cdimage.ubuntu.com/releases/resolute/release/ubuntu-26.04.1-live-server-arm64.iso
 ENV EFI_AMD64=http://archive.ubuntu.com/ubuntu/dists/jammy/main/uefi/grub2-amd64/current/grubnetx64.efi.signed
 ENV EFI_ARM64=http://ports.ubuntu.com/ubuntu-ports/dists/jammy/main/uefi/grub2-arm64/current/grubnetaa64.efi.signed
 
@@ -28,18 +24,12 @@ RUN echo "Preparing Grub EFI Binary" \
  && dpkg-deb --fsys-tarfile grub-common*deb | tar x ./usr/share/grub/unicode.pf2 -O > /var/lib/tftpboot/grub/fonts/unicode.pf2
 
 RUN echo "Preparing Casper Kernel" \
- && wget $ISO_NOBLE_AMD64 -O /ubuntu-24.04.4-live-server-amd64.iso \
- && isoinfo -i /ubuntu-24.04.4-live-server-amd64.iso -x "/CASPER/INITRD.;1" > /var/lib/tftpboot/casper/ubuntu-noble-amd64/initrd \
- && isoinfo -i /ubuntu-24.04.4-live-server-amd64.iso -x "/CASPER/VMLINUZ.;1" > /var/lib/tftpboot/casper/ubuntu-noble-amd64/vmlinuz \
- && wget $ISO_NOBLE_ARM64 -O /ubuntu-24.04.4-live-server-arm64.iso \
- && isoinfo -i /ubuntu-24.04.4-live-server-arm64.iso -x "/CASPER/INITRD.;1" > /var/lib/tftpboot/casper/ubuntu-noble-arm64/initrd \
- && isoinfo -i /ubuntu-24.04.4-live-server-arm64.iso -x "/CASPER/VMLINUZ.;1" > /var/lib/tftpboot/casper/ubuntu-noble-arm64/vmlinuz \
- && wget $ISO_RESOLUTE_AMD64 -O /ubuntu-26.04-live-server-amd64.iso \
- && isoinfo -i /ubuntu-26.04-live-server-amd64.iso -x "/CASPER/INITRD.;1" > /var/lib/tftpboot/casper/ubuntu-resolute-amd64/initrd \
- && isoinfo -i /ubuntu-26.04-live-server-amd64.iso -x "/CASPER/VMLINUZ.;1" > /var/lib/tftpboot/casper/ubuntu-resolute-amd64/vmlinuz \
- && wget $ISO_RESOLUTE_ARM64 -O /ubuntu-26.04-live-server-arm64.iso \
- && isoinfo -i /ubuntu-26.04-live-server-arm64.iso -x "/CASPER/INITRD.;1" > /var/lib/tftpboot/casper/ubuntu-resolute-arm64/initrd \
- && isoinfo -i /ubuntu-26.04-live-server-arm64.iso -x "/CASPER/VMLINUZ.;1" > /var/lib/tftpboot/casper/ubuntu-resolute-arm64/vmlinuz
+ && wget $ISO_RESOLUTE_AMD64 -O /ubuntu-26.04.1-live-server-amd64.iso \
+ && isoinfo -i /ubuntu-26.04.1-live-server-amd64.iso -x "/CASPER/INITRD.;1" > /var/lib/tftpboot/casper/ubuntu-resolute-amd64/initrd \
+ && isoinfo -i /ubuntu-26.04.1-live-server-amd64.iso -x "/CASPER/VMLINUZ.;1" > /var/lib/tftpboot/casper/ubuntu-resolute-amd64/vmlinuz \
+ && wget $ISO_RESOLUTE_ARM64 -O /ubuntu-26.04.1-live-server-arm64.iso \
+ && isoinfo -i /ubuntu-26.04.1-live-server-arm64.iso -x "/CASPER/INITRD.;1" > /var/lib/tftpboot/casper/ubuntu-resolute-arm64/initrd \
+ && isoinfo -i /ubuntu-26.04.1-live-server-arm64.iso -x "/CASPER/VMLINUZ.;1" > /var/lib/tftpboot/casper/ubuntu-resolute-arm64/vmlinuz
 
 FROM alpine
 

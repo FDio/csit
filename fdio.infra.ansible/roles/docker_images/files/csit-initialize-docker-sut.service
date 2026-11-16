@@ -5,8 +5,8 @@ After=network.target
 [Service]
 Type=oneshot
 RemainAfterExit=True
-ExecStart=docker compose -f /opt/csit-docker-images/docker-compose-sut.yaml up --detach
-ExecStop=docker compose -f /opt/csit-docker-images/docker-compose-sut.yaml down
+ExecStart=docker compose -f /opt/docker-compose-sut.yaml up --detach
+ExecStop=docker compose -f /opt/docker-compose-sut.yaml down
 
 [Install]
 WantedBy=default.target
