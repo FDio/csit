@@ -1,7 +1,7 @@
 ---
 # file: meta/main.yaml
 
-dependencies: ["docker"]
+dependencies: []
 
 galaxy_info:
   role_name: "nomad"

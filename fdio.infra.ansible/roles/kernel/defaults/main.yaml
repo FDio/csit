@@ -10,6 +10,8 @@ kernel_version_by_distro:
       - "5.15.0-46"
     noble:
       - "6.8.0-100"
+    resolute:
+      - "7.0.0-44"
 
 kernel_packages: "{{ kernel_packages_by_distro[ansible_facts['distribution'] | lower] | flatten(levels=1) }}"
 
@@ -18,7 +20,6 @@ kernel_packages_by_distro:
     - "linux-image"
     - "linux-headers"
     - "linux-modules"
-    - "linux-modules-extra"
     - "linux-tools"
 
 # Packages to remove in relation to kernel upgrade.
