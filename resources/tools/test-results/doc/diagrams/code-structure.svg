@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="364" viewBox="0 0 960 364" role="img" aria-labelledby="title desc">
+  <title id="title">Code structure</title>
+  <desc id="desc">The launcher invokes the CLI. The CLI coordinates input, report parsing, aggregation, and export. Unit tests exercise these components.</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#506880"/></marker></defs>
+  <rect width="960" height="364" rx="16" fill="#f6f8fc"/>
+  <text x="32" y="43" fill="#122e49" font-family="system-ui,sans-serif" font-size="24" font-weight="700">Code structure</text>
+  <g fill="none" stroke="#506880" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M282 112H350"/>
+    <path d="M678 112H610"/>
+    <path d="M404 144V172H157V201"/>
+    <path d="M480 144V201"/>
+    <path d="M555 144V172H803V201"/>
+    <path d="M480 270V283"/>
+  </g>
+  <rect x="32" y="80" width="250" height="64" rx="10" fill="#e1edfc" stroke="#7396c1"/>
+  <text x="48" y="106" fill="#122e49" font-family="system-ui,sans-serif" font-size="16" font-weight="700">run.sh</text>
+  <text x="48" y="128" fill="#36536a" font-family="system-ui,sans-serif" font-size="13">Prepare .venv and launch Python</text>
+  <rect x="355" y="80" width="250" height="64" rx="10" fill="#e3f3ec" stroke="#6ea08c"/>
+  <text x="371" y="106" fill="#122e49" font-family="system-ui,sans-serif" font-size="16" font-weight="700">main / process_runs</text>
+  <text x="371" y="128" fill="#36536a" font-family="system-ui,sans-serif" font-size="13">Options, progress and orchestration</text>
+  <rect x="678" y="80" width="250" height="64" rx="10" fill="#e1edfc" stroke="#7396c1"/>
+  <text x="694" y="106" fill="#122e49" font-family="system-ui,sans-serif" font-size="16" font-weight="700">test_test_results.py</text>
+  <text x="694" y="128" fill="#36536a" font-family="system-ui,sans-serif" font-size="13">Tests with fixture reports</text>
+  <rect x="32" y="206" width="250" height="64" rx="10" fill="#fcf0d7" stroke="#c39a51"/>
+  <text x="48" y="232" fill="#122e49" font-family="system-ui,sans-serif" font-size="16" font-weight="700">read_runs / fetch_report</text>
+  <text x="48" y="254" fill="#36536a" font-family="system-ui,sans-serif" font-size="13">Read CSV and cache reports</text>
+  <rect x="355" y="206" width="250" height="64" rx="10" fill="#e3f3ec" stroke="#6ea08c"/>
+  <text x="371" y="232" fill="#122e49" font-family="system-ui,sans-serif" font-size="16" font-weight="700">Report and metric parsing</text>
+  <text x="371" y="254" fill="#36536a" font-family="system-ui,sans-serif" font-size="12">parse_report / parse_measurements</text>
+  <rect x="678" y="206" width="250" height="64" rx="10" fill="#e3f3ec" stroke="#6ea08c"/>
+  <text x="694" y="232" fill="#122e49" font-family="system-ui,sans-serif" font-size="16" font-weight="700">test_identity / summarize</text>
+  <text x="694" y="254" fill="#36536a" font-family="system-ui,sans-serif" font-size="13">Group observations and calculate stats</text>
+  <rect x="355" y="286" width="250" height="64" rx="10" fill="#efebfa" stroke="#9a8ebd"/>
+  <text x="371" y="312" fill="#122e49" font-family="system-ui,sans-serif" font-size="16" font-weight="700">write_reports</text>
+  <text x="371" y="334" fill="#36536a" font-family="system-ui,sans-serif" font-size="13">Write CSV and openpyxl table</text>
+</svg>

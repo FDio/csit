@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" role="img" aria-labelledby="title desc">
+  <title id="title">Runtime processing flow</title>
+  <desc id="desc">The CLI reads and validates the input, fetches reports, extracts passed measurements, calculates statistics, and writes the two reports.</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#506880"/></marker></defs>
+  <rect width="960" height="470" rx="16" fill="#f6f8fc"/>
+  <text x="32" y="43" fill="#122e49" font-family="system-ui,sans-serif" font-size="24" font-weight="700">Runtime processing flow</text>
+  <g fill="none" stroke="#506880" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M480 136V145"/>
+    <path d="M480 212V221"/>
+    <path d="M480 288V297"/>
+    <path d="M480 364V373"/>
+  </g>
+  <rect x="265" y="72" width="430" height="64" rx="10" fill="#e1edfc" stroke="#7396c1"/>
+  <text x="281" y="98" fill="#122e49" font-family="system-ui,sans-serif" font-size="16" font-weight="700">1. Read the input CSV</text>
+  <text x="281" y="120" fill="#36536a" font-family="system-ui,sans-serif" font-size="13">Validate headers and skip rows with empty Log</text>
+  <rect x="265" y="148" width="430" height="64" rx="10" fill="#fcf0d7" stroke="#c39a51"/>
+  <text x="281" y="174" fill="#122e49" font-family="system-ui,sans-serif" font-size="16" font-weight="700">2. Read one report per run</text>
+  <text x="281" y="196" fill="#36536a" font-family="system-ui,sans-serif" font-size="13">Use the cache or download report.html.gz</text>
+  <rect x="265" y="224" width="430" height="64" rx="10" fill="#e3f3ec" stroke="#6ea08c"/>
+  <text x="281" y="250" fill="#122e49" font-family="system-ui,sans-serif" font-size="16" font-weight="700">3. Decode test data</text>
+  <text x="281" y="272" fill="#36536a" font-family="system-ui,sans-serif" font-size="13">Read status, tags, version and measurement messages</text>
+  <rect x="265" y="300" width="430" height="64" rx="10" fill="#e3f3ec" stroke="#6ea08c"/>
+  <text x="281" y="326" fill="#122e49" font-family="system-ui,sans-serif" font-size="16" font-weight="700">4. Summarize passed measurements</text>
+  <text x="281" y="348" fill="#36536a" font-family="system-ui,sans-serif" font-size="13">Group runs, then compute mean, deviation and IQR outliers</text>
+  <rect x="265" y="376" width="430" height="64" rx="10" fill="#efebfa" stroke="#9a8ebd"/>
+  <text x="281" y="402" fill="#122e49" font-family="system-ui,sans-serif" font-size="16" font-weight="700">5. Write output tables</text>
+  <text x="281" y="424" fill="#36536a" font-family="system-ui,sans-serif" font-size="13">Export CSV and a sortable, filterable Excel workbook</text>
+</svg>
