@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f961f37_8e7cf32d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 56
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 76
+      },
+      "writtenOn": "2026-12-01T07:56:32Z",
+      "side": 1,
+      "message": "gha-run csit-vpp-2n-zn2 perftest mrrAND1cANDethip4-ip4baseAND64b",
+      "revId": "baabec30c208e63b5e8416ea7d1fcc9f397a1324",
+      "serverId": "6d2eb258-4fe2-443e-8a38-ca81da23d4c2"
+    }
+  ]
+}
