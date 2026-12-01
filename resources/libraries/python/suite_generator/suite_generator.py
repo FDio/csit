@@ -843,7 +843,7 @@ def parse_args():
         )
     )
     parser.add_argument(
-        "--create-json", required=False, type=bool, default=False,
+        "--create-json", required=False, default=False,
         action=BooleanOptionalAction,
         help=(
             "Optional. If set, the processed specification will be writen to\n"
