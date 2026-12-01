@@ -78,7 +78,11 @@ jobs:
     steps:
       - name: Prepare workflow selection matrix
         id: set-matrix
+<<<<<<< HEAD   (31d631 infra: resolute part 1)
         uses: fdio/csit/.github/actions/csit-comment-dispatch@43433d27fe755fe3fe5fe2ba9a734bc7141491c2
+=======
+        uses: fdio/csit/.github/actions/csit-comment-dispatch@9216b44107c4318a2ba3147e536587985a748feb
+>>>>>>> CHANGE (f3aad9 gha: update workflows)
         with:
           gerrit_comment: ${{ github.event.inputs.GERRIT_COMMENT }}
 
@@ -135,7 +139,7 @@ jobs:
 
       - name: Run CSIT Bootstrap
         # yamllint disable-line rule:line-length
-        uses: fdio/csit/.github/actions/csit-bootstrap@43433d27fe755fe3fe5fe2ba9a734bc7141491c2
+        uses: fdio/csit/.github/actions/csit-bootstrap@9216b44107c4318a2ba3147e536587985a748feb
         with:
           bootstrap_script: bootstrap_verify_perf.sh
           with_oper: false

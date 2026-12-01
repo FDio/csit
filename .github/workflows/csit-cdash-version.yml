@@ -47,7 +47,7 @@ jobs:
 
       - name: Run CSIT Bootstrap
         # yamllint disable-line rule:line-length
-        uses: fdio/csit/.github/actions/csit-bootstrap@cee2088675d00de5f4a47f386a6c05315bfc170c
+        uses: fdio/csit/.github/actions/csit-bootstrap@9216b44107c4318a2ba3147e536587985a748feb
         with:
           bootstrap_script: bootstrap_aws_eb_version_${{ github.job }}.sh
           with_oper: false
@@ -93,7 +93,7 @@ jobs:
 
       - name: Run CSIT Bootstrap
         # yamllint disable-line rule:line-length
-        uses: fdio/csit/.github/actions/csit-bootstrap@cee2088675d00de5f4a47f386a6c05315bfc170c
+        uses: fdio/csit/.github/actions/csit-bootstrap@9216b44107c4318a2ba3147e536587985a748feb
         with:
           bootstrap_script: bootstrap_aws_eb_version_${{ github.job }}.sh
           with_oper: false
