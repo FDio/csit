@@ -16,6 +16,23 @@
       "message": "gha-run csit-vpp-2n-zn2 perftest mrrAND1cANDethip4-ip4baseAND64b",
       "revId": "e5e3c4610d2f9df0015eaa5ed89753215ca34475",
       "serverId": "6d2eb258-4fe2-443e-8a38-ca81da23d4c2"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42d38081_8c87f1c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 57
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 76
+      },
+      "writtenOn": "2026-12-01T15:29:51Z",
+      "side": 1,
+      "message": "gha-run csit-vpp-2n-zn2 perftest mrrAND1cANDethip4-ip4baseAND64b",
+      "revId": "e5e3c4610d2f9df0015eaa5ed89753215ca34475",
+      "serverId": "6d2eb258-4fe2-443e-8a38-ca81da23d4c2"
     }
   ]
 }
