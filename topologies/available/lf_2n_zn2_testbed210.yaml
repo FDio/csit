@@ -85,7 +85,7 @@ nodes:
     model: Amd-EpycZen2
     host: 10.30.51.60
     arch: x86_64
-    port: 22
+    port: 6001
     username: testuser
     password: Csit1234
     uio_driver: vfio-pci
