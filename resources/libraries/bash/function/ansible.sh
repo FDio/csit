@@ -49,7 +49,11 @@ function ansible_adhoc () {
     pushd "${CSIT_DIR}"/fdio.infra.ansible || die "Pushd failed!"
     export ANSIBLE_HOST_KEY_CHECKING=False
     export ANSIBLE_PIPELINING=true
-    export ANSIBLE_BECOME_EXE=sudo.ws
+    case "${TEST_CODE}" in
+        *"2n-zn2")
+            export ANSIBLE_BECOME_EXE=sudo.ws
+            ;;
+    esac
     ansible-playbook \
         --vault-password-file=vault_pass \
         --extra-vars '@vault.yml' \
