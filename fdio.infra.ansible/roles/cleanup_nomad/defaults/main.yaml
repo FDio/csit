@@ -1,0 +1,15 @@
+---
+# file: defaults/main.yaml
+
+images_to_prefetch_by_arch:
+  aarch64:
+    - "fdiotools/gha-ubuntu2204:prod-aarch64"
+    - "fdiotools/gha-ubuntu2204:sandbox-aarch64"
+    - "fdiotools/gha-ubuntu2404:prod-aarch64"
+    - "fdiotools/gha-ubuntu2404:sandbox-aarch64"
+  x86_64:
+    - "fdiotools/gha-ubuntu2204:prod-x86_64"
+    - "fdiotools/gha-ubuntu2204:sandbox-x86_64"
+    - "fdiotools/gha-ubuntu2404:prod-x86_64"
+    - "fdiotools/gha-ubuntu2404:sandbox-x86_64"
+    - "fdiotools/gha-ubuntu2604:prod-x86_64"

@@ -1,0 +1,33 @@
+---
+# file: tasks/main.yaml
+
+- name: prefetch docker images
+  ansible.builtin.cron:
+    name: "prefetch docker image {{ item }}"
+    minute: "10"
+    hour: "7"
+    job: "/usr/bin/docker pull {{ item }}"
+  loop:
+    "{{ images_to_prefetch_by_arch[ansible_facts['machine']] }}"
+  tags:
+    - cleanup_nomad
+
+- name: remove dangling docker images
+  ansible.builtin.cron:
+    name: "remove dangling docker images"
+    minute: "10"
+    hour: "5"
+    weekday: "7"
+    job: "/usr/bin/docker rmi $(/usr/bin/docker images --filter 'dangling=true' -q)"
+  tags:
+    - cleanup_nomad
+
+- name: prune docker volumes
+  ansible.builtin.cron:
+    name: "prune docker volumes"
+    minute: "0"
+    hour: "0"
+    weekday: "7"
+    job: "/usr/bin/docker volume prune -f"
+  tags:
+    - cleanup_nomad
