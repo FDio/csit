@@ -22,5 +22,5 @@
       tags: vault
     - role: prometheus_exporter
       tags: prometheus_exporter
-    - role: cleanup
-      tags: cleanup
+    - role: cleanup_nomad
+      tags: cleanup_nomad
