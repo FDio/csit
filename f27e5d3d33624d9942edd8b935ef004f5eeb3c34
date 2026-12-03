@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1842ac3_f46637b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1263
+      },
+      "writtenOn": "2026-12-03T12:07:18Z",
+      "side": 1,
+      "message": "I see this passing [0] with later stable VPP [1].\n\n[0] https://github.com/FDio/csit/actions/runs/47100570786/job/144232996551\n[1] https://gerrit.fd.io/r/c/csit/+/48177",
+      "revId": "f27e5d3d33624d9942edd8b935ef004f5eeb3c34",
+      "serverId": "6d2eb258-4fe2-443e-8a38-ca81da23d4c2"
+    }
+  ]
+}
