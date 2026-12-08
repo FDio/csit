@@ -61,11 +61,8 @@ resources
 │── csit.infra.dash                 # CDash code
 │── csit.infra.etl                  # ETL pipeline code
 │── csit.infra.hugo                 # CDocs local provisioning
-│── csit.infra.vagrant              # VPP device vagrant environment
 ├── docs                            # Main documentaion
 |── fdio.infra.ansible              # Infrastructure provisioning
-|── fdio.infra.packer               # Infrastructure provisioning
-|── fdio.infra.pxe                  # Preboot eXecution Environment
 |── fdio.infra.terraform            # Virtual infrastructure provisioning
 |── GPL                             # Files licensed under GPL
 │   ├── traffic_profiles            # Performance tests traffic profiles
