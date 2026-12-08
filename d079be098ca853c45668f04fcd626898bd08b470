@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e1c477c_98020785",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1263
+      },
+      "writtenOn": "2026-12-08T12:36:41Z",
+      "side": 1,
+      "message": "gha-run csit-vpp-3nb-spr perftest mrrANDnic_intel-e810cqANDdrv_avfAND1cAND1518bANDethip4ipsec40tnlsw-ip4base-int-aes256gcm #generate-all",
+      "revId": "d079be098ca853c45668f04fcd626898bd08b470",
+      "serverId": "6d2eb258-4fe2-443e-8a38-ca81da23d4c2"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
