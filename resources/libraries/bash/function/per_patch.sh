@@ -59,10 +59,10 @@ function build_vpp_ubuntu () {
     if [ -n "${VPP_PLATFORM-}" ]; then
         preargs="${preargs} VPP_PLATFORM=${VPP_PLATFORM}"
     fi
-    targets="install-deps install-opt-deps install-ext-deps pkg-verify"
-    postarg="VPP_EXTRA_CMAKE_ARGS='-DOPENSSL_USE_STATIC_LIBS=ON'"
+    targets="install-deps install-opt-deps install-ext-deps pkg-deb-debug"
+    postarg="VPP_EXTRA_CMAKE_ARGS='-DOPENSSL_USE_STATIC_LIBS=ON -DVPP_VECTOR_GROW_BY_ONE=ON'"
     # Yes, preargs must not be quoted, but postarg must (for ASAN).
-    make ${preargs} ${targets} "${postarg}" > tmp.log || die "VPP build failed."
+    make ${preargs} ${targets} "${postarg}" || die "VPP build failed."
     echo "* VPP ${1-} BUILD SUCCESSFULLY COMPLETED" || {
         die "Argument not found."
     }
