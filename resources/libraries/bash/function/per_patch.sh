@@ -52,17 +52,22 @@ function build_vpp_ubuntu () {
              "using build default ($(grep -c ^processor /proc/cpuinfo))."
     fi
 
-    # Force recompilation of DPDK and all indirect dependencies.
-    sudo dpkg -P vpp-ext-deps vpp-opt-deps || echo "Ignoring purge failures."
-
     preargs="UNATTENDED=y"
     if [ -n "${VPP_PLATFORM-}" ]; then
         preargs="${preargs} VPP_PLATFORM=${VPP_PLATFORM}"
     fi
+
+    # Force recompilation of DPDK and all indirect dependencies.
+    sudo dpkg -P vpp-ext-deps vpp-opt-deps || echo "Ignoring purge failures."
     targets="install-deps install-opt-deps install-ext-deps pkg-verify"
     postarg="VPP_EXTRA_CMAKE_ARGS='-DOPENSSL_USE_STATIC_LIBS=ON'"
     # Yes, preargs must not be quoted, but postarg must (for ASAN).
-    make ${preargs} ${targets} "${postarg}" > tmp.log || die "VPP build failed."
+    make ${preargs} ${targets} "${postarg}" > tmp.log || {
+        echo "Build error, commit too old to recognize platform? Building generic.
+        sudo dpkg -P vpp-ext-deps vpp-opt-deps || echo "Ignoring purge failures."
+        postarg="VPP_EXTRA_CMAKE_ARGS='-DOPENSSL_USE_STATIC_LIBS=ON'"
+        make ${preargs} ${targets} "${postarg}" > tmp.log || die "Generic also fails."
+    }
     echo "* VPP ${1-} BUILD SUCCESSFULLY COMPLETED" || {
         die "Argument not found."
     }
