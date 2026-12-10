@@ -127,11 +127,24 @@ git reset --hard "${GIT_BISECT_FROM}" || die
 
 # This is the place for custom code manipulating local git history.
 
-#git checkout -b "alter" || die
-#...
-#git checkout "latest" || die
-#git rebase "alter" || git rebase --skip || die
-#git branch -D "alter" || die
+git checkout -b "alter" || die
+git reset --hard before earliest
+git cherry-pick "edae1a0f6d3ad1aadf2b6437cf9ccac2b985d60f"
+git checkout "earliest" || die
+git rebase "alter" || git rebase --skip || die
+git checkout "latest" || die
+git rebase "alter" || git rebase --skip || die
+git checkout "alter"
+# https://stackoverflow.com/a/24455872
+to_fix="dd6c72f231bb556eb345baf10bcf07eb64381496"
+fix_with="da5c190ad86ffa4370ad03aba2213d491f0fa9b8"
+git reset --hard "${to_fix}" || die
+git cherry-pick "${fix_with}" || die
+git reset --soft "${to_fix}" || die
+git commit --amend --no-edit || die
+git checkout "latest" || die
+git rebase "alter" || git rebase --skip || die
+git branch -D "alter" || die
 
 git bisect start || die
 # TODO: Can we add a trap for "git bisect reset" or even "deactivate",
