@@ -125,13 +125,30 @@ git checkout -b "latest" || die
 git checkout -b "earliest" || die
 git reset --hard "${GIT_BISECT_FROM}" || die
 
-# This is the place for custom code manipulating local git history.
+# Custom local git history manipulation block starts.
 
-#git checkout -b "alter" || die
-#...
-#git checkout "latest" || die
-#git rebase "alter" || git rebase --skip || die
-#git branch -D "alter" || die
+git_cmd="git -c user.name='Vratko Polak' -c user.email=vrpolak@cisco.com"
+lca_hash="88d3827b158a961fd59919ed5c49b8e61826bb98"
+${git_cmd} checkout -b "alter" || die
+${git_cmd} reset --hard "${lca_hash}~" || die
+${git_cmd} cherry-pick "edae1a0f6d3ad1aadf2b6437cf9ccac2b985d60f" || die
+${git_cmd} checkout "earliest" || die
+${git_cmd} rebase "alter" || ${git_cmd} rebase --skip || die
+${git_cmd} checkout "latest" || die
+${git_cmd} rebase "alter" || ${git_cmd} rebase --skip || die
+${git_cmd} checkout "alter" || die
+# https://stackoverflow.com/a/24455872
+to_fix="dd6c72f231bb556eb345baf10bcf07eb64381496"
+fix_with="da5c190ad86ffa4370ad03aba2213d491f0fa9b8"
+${git_cmd} reset --hard "${to_fix}" || die
+${git_cmd} cherry-pick "${fix_with}" || die
+${git_cmd} reset --soft "${to_fix}" || die
+${git_cmd} commit --amend --no-edit || die
+${git_cmd} checkout "latest" || die
+${git_cmd} rebase "alter" || ${git_cmd} rebase --skip || die
+${git_cmd} branch -D "alter" || die
+
+# Custom local git history manipulation block ends.
 
 git bisect start || die
 # TODO: Can we add a trap for "git bisect reset" or even "deactivate",
