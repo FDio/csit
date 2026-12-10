@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Copyright (c) 2025 Intel and/or its affiliates.
+# Copyright (c) 2026 Intel and/or its affiliates.
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
 # You may obtain a copy of the License at:
@@ -50,9 +50,9 @@ function common_dirs () {
 
     # Arguments:
     # - ${1} - Version number of Nginx.
+    # - ${2} - Ldp NGINX install dir.
     # Variables set:
     # - BASH_FUNCTION_DIR - Path to existing directory this file is located in.
-    # - CSIT_DIR - Path to CSIT framework.
     # - DOWNLOAD_DIR - Path to directory robot takes the build to test from.
     # - NGINX_DIR - Path to NGINX framework.
     # - NGINX_VER - Version number of Nginx.
@@ -61,24 +61,21 @@ function common_dirs () {
 
     set -exuo pipefail
     NGINX_VER="${1}"
+    PACKAGES_DIR="${2}"
     this_file=$(readlink -e "${BASH_SOURCE[0]}") || {
         die "Some error during locating of this source file."
     }
     BASH_FUNCTION_DIR=$(dirname "${this_file}") || {
         die "Some error during dirname call."
     }
-    CSIT_DIR=$(readlink -e "/tmp/openvpp-testing") || {
+    DOWNLOAD_DIR=$(readlink -f "${PACKAGES_DIR}") || {
         die "Readlink failed."
     }
-    DOWNLOAD_DIR=$(readlink -f "${CSIT_DIR}/download_dir") || {
-        die "Readlink failed."
-    }
-    mkdir -p "${CSIT_DIR}/${NGINX_VER}" || die "Mkdir failed."
-    NGINX_DIR=$(readlink -e "${CSIT_DIR}/${NGINX_VER}") || {
+    mkdir -p "${DOWNLOAD_DIR}/${NGINX_VER}" || die "Mkdir failed."
+    NGINX_DIR=$(readlink -e "${DOWNLOAD_DIR}/${NGINX_VER}") || {
         die "Readlink failed."
     }
 }
-
 
 
 function nginx_compile () {
@@ -87,7 +84,6 @@ function nginx_compile () {
     #
     # Variables read:
     # - NGINX_DIR - Path to NGINX framework.
-    # - CSIT_DIR - Path to CSIT framework.
     # - NGINX_INS_PATH - Path to NGINX install path.
     # Functions called:
     # - die - Print to stderr and exit.
@@ -120,7 +116,6 @@ function nginx_extract () {
     #
     # Variables read:
     # - NGINX_DIR - Path to NGINX framework.
-    # - CSIT_DIR - Path to CSIT framework.
     # - DOWNLOAD_DIR - Path to directory robot takes the build to test from.
     # - NGINX_VER - Version number of Nginx.
     # Functions called:
@@ -128,7 +123,7 @@ function nginx_extract () {
 
     set -exuo pipefail
 
-    pushd "${CSIT_DIR}" || die "Pushd failed."
+    pushd "${DOWNLOAD_DIR}" || die "Pushd failed."
     tar -xvf ${DOWNLOAD_DIR}/${NGINX_VER}.tar.gz --strip=1 \
           --directory "${NGINX_DIR}" || {
           die "Failed to extract NGINX!"
