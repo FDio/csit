@@ -57,7 +57,7 @@ jobs:
     steps:
       - name: Clear Gerrit vote
         # yamllint disable-line rule:line-length
-        uses: lfreleng-actions/gerrit-review-action@31093af31cec3755c34d8563ee54e2b7eb3a4eac # v1.3.1
+        uses: lfreleng-actions/gerrit-review-action@878dd5375e7409b59acabbb629acf76e4dd4dcb6 # v1.4.0
         with:
           host: ${{ vars.GERRIT_SERVER }}
           username: ${{ vars.GERRIT_SSH_REQUIRED_USER }}
@@ -171,7 +171,7 @@ jobs:
 
       - name: Gerrit Vote
         # yamllint disable-line rule:line-length
-        uses: lfreleng-actions/gerrit-review-action@31093af31cec3755c34d8563ee54e2b7eb3a4eac # v1.3.1
+        uses: lfreleng-actions/gerrit-review-action@878dd5375e7409b59acabbb629acf76e4dd4dcb6 # v1.4.0
         with:
           host: ${{ vars.GERRIT_SERVER }}
           username: ${{ vars.GERRIT_SSH_USER }}
