@@ -71,8 +71,8 @@ function common_dirs () {
     DOWNLOAD_DIR=$(readlink -f "${PACKAGES_DIR}") || {
         die "Readlink failed."
     }
-    mkdir -p "${DOWNLOAD_DIR}/${NGINX_VER}" || die "Mkdir failed."
-    NGINX_DIR=$(readlink -e "${DOWNLOAD_DIR}/${NGINX_VER}") || {
+    mkdir -p "${DOWNLOAD_DIR}/../${NGINX_VER}" || die "Mkdir failed."
+    NGINX_DIR=$(readlink -e "${DOWNLOAD_DIR}/../${NGINX_VER}") || {
         die "Readlink failed."
     }
 }
