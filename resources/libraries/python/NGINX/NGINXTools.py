@@ -1,4 +1,4 @@
-# Copyright (c) 2022 Intel and/or its affiliates.
+# Copyright (c) 2026 Intel and/or its affiliates.
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
 # You may obtain a copy of the License at:
@@ -79,7 +79,7 @@ class NGINXTools:
         if ret_code == 0:
             return
         command = f"{Constants.REMOTE_FW_DIR}/{Constants.RESOURCES_LIB_SH}" \
-                  f"/entry/install_nginx.sh nginx-{nginx_version}"
+                  f"/entry/install_nginx.sh nginx-{nginx_version} {pkg_dir}"
         message = u"Install the NGINX failed!"
         exec_cmd_no_error(node, command, sudo=True, timeout=600,
                           message=message)
