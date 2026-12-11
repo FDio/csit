@@ -125,13 +125,37 @@ git checkout -b "latest" || die
 git checkout -b "earliest" || die
 git reset --hard "${GIT_BISECT_FROM}" || die
 
-# This is the place for custom code manipulating local git history.
-
-#git checkout -b "alter" || die
-#...
-#git checkout "latest" || die
-#git rebase "alter" || git rebase --skip || die
-#git branch -D "alter" || die
+# Custom local git history manipulation block starts.
+git_cmd="git -c user.name=Vratko_Polak -c user.email=vrpolak@cisco.com"
+${git_cmd} checkout -b "alter" || die
+lca_hash="88d3827b158a961fd59919ed5c49b8e61826bb98"
+# Cherrypicks to latest target commit to be applied first.
+cherry_hashes=(
+    "da5c190ad86ffa4370ad03aba2213d491f0fa9b8"
+    "62cb7763998dd03b17a18b31350b949a7f511d61"
+    "1a6015cbb61aa2a24ab5f584e5cdc77ae2c1837b"
+    "f0cac36ca325dc4500103f1ebc336498b42f8047"
+)
+to_fix="dd6c72f231bb556eb345baf10bcf07eb64381496"
+${git_cmd} reset --hard "${to_fix}" || die
+for chash in "${cherry_hashes[@]}"; do
+    # https://stackoverflow.com/a/24455872
+    ${git_cmd} cherry-pick "${chash}" || die
+    ${git_cmd} reset --soft "HEAD~" || die
+    ${git_cmd} commit --amend --no-edit || die
+done
+${git_cmd} checkout "latest" || die
+${git_cmd} rebase "alter" || ${git_cmd} rebase --skip || die
+# Pre-earliest fixes, applied last and rebased under both branches.
+${git_cmd} checkout "alter" || die
+${git_cmd} reset --hard "${lca_hash}~" || die
+${git_cmd} cherry-pick "a0b6687ade5bcbca07c9d2579c24a7f0536a5b35" || die
+${git_cmd} checkout "earliest" || die
+${git_cmd} rebase "alter" || ${git_cmd} rebase --skip || die
+${git_cmd} checkout "latest" || die
+${git_cmd} rebase "alter" || ${git_cmd} rebase --skip || die
+${git_cmd} branch -D "alter" || die
+# Custom local git history manipulation block ends.
 
 git bisect start || die
 # TODO: Can we add a trap for "git bisect reset" or even "deactivate",
