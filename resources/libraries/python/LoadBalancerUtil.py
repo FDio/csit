@@ -160,7 +160,7 @@ class LoadBalancerUtil:
         :raises ValueError: If the node has an unknown node type.
         """
         if node[u"type"] == NodeType.DUT:
-            cmd = u"lb_add_del_as"
+            cmd = u"lb_add_del_as_v2"
             err_msg = f"Failed to add lb as on host {node[u'host']}"
 
             vip_addr = kwargs.pop(u"vip_addr", "0.0.0.0")
@@ -181,6 +181,7 @@ class LoadBalancerUtil:
                 protocol=protocol,
                 port=port,
                 as_address={u"un": {u"ip4": as_addr}, u"af": 0},
+                # Weight remains at the default.
                 is_del=is_del,
                 is_flush=is_flush
             )

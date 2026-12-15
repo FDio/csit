@@ -1324,7 +1324,7 @@ class InterfaceUtil:
             node, u"set logging class af_xdp level debug"
         )
 
-        cmd = u"af_xdp_create_v3"
+        cmd = u"af_xdp_create_v4"
         pci_addr = Topology.get_interface_pci_addr(node, if_key)
         args = dict(
             name=InterfaceUtil.pci_to_eth(node, pci_addr),
@@ -1333,6 +1333,8 @@ class InterfaceUtil:
             rxq_size=rxq_size,
             txq_size=txq_size,
             mode=getattr(AfXdpMode, f"AF_XDP_API_MODE_{mode.upper()}").value
+            # TODO: Enable some flags such as MULTI_BUFFER?
+            # TODO: Tweak the two busy_poll_ params?
         )
         err_msg = f"Failed to create AF_XDP interface on host {node[u'host']}"
         with PapiSocketExecutor(node) as papi_exec:
@@ -1376,7 +1378,7 @@ class InterfaceUtil:
             node, u"set logging class rdma level debug"
         )
 
-        cmd = u"rdma_create_v4"
+        cmd = u"rdma_create_v5"
         pci_addr = Topology.get_interface_pci_addr(node, if_key)
         args = dict(
             name=InterfaceUtil.pci_to_eth(node, pci_addr),
@@ -1390,6 +1392,7 @@ class InterfaceUtil:
             # TODO: Apply desired RSS flags.
             # rss4 kept 0 (auto) as API default.
             # rss6 kept 0 (auto) as API default.
+            # port_num kept 0 (auto) as API defrault.
         )
         err_msg = f"Failed to create RDMA interface on host {node[u'host']}"
         with PapiSocketExecutor(node) as papi_exec:

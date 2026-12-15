@@ -24,7 +24,7 @@
 # Please keep alphabetic order.
 # Use bash command "env LC_COLLATE=C sort -u" if not clear.
 
-26.06-release: &rls2606
+26.10-release: &rls2610
     # plugins/acl/acl.api
     acl_add_replace: '0xee5c2f18'
     acl_add_replace_reply: '0xac407b0c'
@@ -46,8 +46,8 @@
     adl_interface_enable_disable_reply: '0xe8d4e804'
 
     # plugins/af_xdp/af_xdp.api
-    af_xdp_create_v3: '0xcf4b1827'
-    af_xdp_create_v3_reply: '0x5383d31f'
+    af_xdp_create_v4: ''
+    af_xdp_create_v4_reply: '0x5383d31f'
 
     # vnet/bonding/bond.api
     bond_add_member: '0xe7d14948'
@@ -121,8 +121,8 @@
     flow_add_v2_reply: '0x8587dc85'
     flow_del: '0xb6b9b02c'
     flow_del_reply: '0xe8d4e804'
-    flow_disable: '0x2024be69'
-    flow_disable_reply: '0xe8d4e804'
+    flow_disable_v2: ''
+    flow_disable_v2_reply: '0xe8d4e804'
     flow_enable: '0x2024be69'
     flow_enable_reply: '0xe8d4e804'
 
@@ -196,8 +196,8 @@
     # l2fib_add_del / reply # unused L1 keyword: vpp_add_l2fib_entry
 
     # plugins/lb/lb.api
-    lb_add_del_as: '0x35d72500'
-    lb_add_del_as_reply: '0xe8d4e804'
+    lb_add_del_as_v2: ''
+    lb_add_del_as_v2_reply: '0xe8d4e804'
     lb_add_del_intf_nat4: '0x47d6e753'
     lb_add_del_intf_nat4_reply: '0xe8d4e804'
     lb_add_del_vip_v2: '0x7c520e0f'
@@ -279,8 +279,8 @@
     policer_classify_set_interface_reply: '0xe8d4e804'
 
     # plugins/rdma/rdma.api
-    rdma_create_v4: '0xc6287ea8'
-    rdma_create_v4_reply: '0x5383d31f'
+    rdma_create_v5: ''
+    rdma_create_v5_reply: '0x5383d31f'
 
     # plugins/sfdp_services/base/interface_input/interface_input.api
     sfdp_interface_input_set: '0xc80a0902'
@@ -411,12 +411,6 @@
 
     # Please keep alphabetic order.
 # Use bash command "env LC_COLLATE=C sort -u" if not clear.
-g45564:
-    <<: *rls2606
-    sfdp_set_timeout: '0x2a363c83'
-g46218:
-    <<: *rls2606
-    sfdp_set_timeout: '0x39b82486'
 
 # Hint to see the currently used command messages:
 # $ egrep -r 'cmd[0-9]* = u?["'"'"'][a-z0-9]*_[a-z0-9_]*["'"'"']' | cut -d '=' -f 2- | cut -d '"' -f 2 | cut -d "'" -f 1 | cut -d '"' -f 1 | env LC_COLLATE=C sort -u | less

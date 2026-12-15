@@ -471,7 +471,7 @@ class FlowUtil:
         :type flow_index: int
         :returns: Nothing.
         """
-        cmd = u"flow_disable"
+        cmd = u"flow_disable_v2"
         sw_if_index = Topology.get_interface_sw_index(node, interface)
         args = dict(
             flow_index=int(flow_index),
