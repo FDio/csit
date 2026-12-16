@@ -56,9 +56,9 @@ function build_vpp_ubuntu () {
     sudo dpkg -P vpp-ext-deps vpp-opt-deps || echo "Ignoring purge failures."
 
     preargs="UNATTENDED=y"
-    if [ -n "${VPP_PLATFORM-}" ]; then
-        preargs="${preargs} VPP_PLATFORM=${VPP_PLATFORM}"
-    fi
+#    if [ -n "${VPP_PLATFORM-}" ]; then
+#        preargs="${preargs} VPP_PLATFORM=${VPP_PLATFORM}"
+#    fi
     targets="install-deps install-opt-deps install-ext-deps pkg-verify"
     postarg="VPP_EXTRA_CMAKE_ARGS='-DOPENSSL_USE_STATIC_LIBS=ON'"
     # Yes, preargs must not be quoted, but postarg must (for ASAN).
