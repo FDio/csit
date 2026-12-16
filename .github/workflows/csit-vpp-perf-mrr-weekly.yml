@@ -5,7 +5,7 @@ name: csit-vpp-perf-mrr-weekly
 on:
   # Runs periodically
   schedule:
-    - cron: "0 0 * * 1"
+    - cron: "H 0 * * 1"
 
 permissions:
   contents: read
