@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9360f5d8_71b59790",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1263
+      },
+      "writtenOn": "2026-12-16T13:06:30Z",
+      "side": 1,
+      "message": "gha-run csit-vpp-3n-gnr perftest ndrpdrANDnic_*AND1cAND1518bANDethip4ipsec10000tnlsw-ip4base-int-aes256gcm ndrpdrANDnic_*AND1cAND1518bANDethip4ipsec10000tnlsw-udp-ar-ip4base-int-*-hmac256sha #generate-all",
+      "revId": "bdee35b66993ce861a7a837b296de59626da2e9a",
+      "serverId": "6d2eb258-4fe2-443e-8a38-ca81da23d4c2"
+    }
+  ]
+}
